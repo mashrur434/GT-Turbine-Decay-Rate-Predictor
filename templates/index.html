@@ -1,0 +1,224 @@
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GT Turbine Decay rate  Predictor</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background-color: #2c2f33;
+        color: #000;
+      }
+      .card {
+        margin-top: 60px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+      .btn-primary {
+        background-color: #007bff;
+        border: none;
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="card p-4">
+        <h2 class="text-center mb-5">Welcome to GT Turbine Decay rate  Predictor</h2>
+        <form action="/predict" method="post">
+
+          <!-- Carat (Left) and Cut (Right) -->
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="Lever position" class="form-label">Select Lever position</label>
+               <input type="number" class="form-control" name="Lever" id="Lever" step="0.001"  placeholder="Enter Lever position" required>
+              
+            </div>
+
+            <div class="col-md-6">
+              <label for="Ship speed" class="form-label">Select Ship speed</label>
+               <input type="number" class="form-control" name="Ship" id="Ship"   placeholder="Enter Ship speed" required>
+            </div>
+          </div>
+
+          
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <label for="Gas Turbine shaft torque(KN-m)" class="form-label">Select Gas Turbine shaft torque(KN_m)</label>
+               <input type="number" class="form-control" name="Torque" id="Torque" step="0.001"  placeholder="Enter Gas Turbine shaft torque" required>
+            
+                     
+            </div>
+
+             <div class="col-md-6">
+              
+                <label for="GT rate of revolutions(rpm)" class="form-label">Select GT rate of revolutions(rpm)</label>
+               <input type="number" class="form-control" name="revolutions" id="revolutions" step="0.001"  placeholder="Enter GT rate of revolutions" required>
+               
+            </div>
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+               
+                <label for="Generator rate of revolutions(rpm)" class="form-label">Select Gas Generator rate of revolutions</label>
+               <input type="number" class="form-control" name="Generator" id="Generator" step="0.00001"  placeholder="Enter Gas Generator rate of revolutions" required>
+                
+              
+            </div>
+
+             <div class="col-md-6">
+              
+                <label for="Starboard Propeller Torque(KN)" class="form-label">Select Starboard Propeller Torque(KN)</label>
+               <input type="number" class="form-control" name="Starboard" id="Starboard" step="0.00001"  placeholder="Enter Starboard Propeller Torque" required>
+                
+                
+            </div>
+              
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="Propeller Torque(KN)" class="form-label">Select Port Propeller Torque(KN)</label>
+               <input type="number" class="form-control" name="Propeller" id="Propeller" step="0.00001"  placeholder="Enter Port Propeller Torque" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="HP Exit Temperature(C)" class="form-label">Select HP Exit Temperature(C)</label>
+               <input type="number" class="form-control" name="HP_exit" id="HP_exit" step="0.00001"  placeholder="Enter HP Exit Temperature" required>
+                
+                
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="GT Compressor inlet Temperature(C)" class="form-label">Select GT Compressor inlet Temperature(C)</label>
+               <input type="number" class="form-control" name="Compressor_inlet" id="Compressor_inlet" step="0.00001"  placeholder="Enter GT Compressor inlet Temperature" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="GT Compressor outlet Temperature(C)" class="form-label">Select GT Compressor outlet Temperature(C)</label>
+               <input type="number" class="form-control" name="GT_exit" id="GT_exit" step="0.00001"  placeholder="Enter GT Compressor outlet Temperature" required>
+                
+                
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="HP Turbine exit pressure" class="form-label">Select HP Turbine exit pressure(bar)</label>
+               <input type="number" class="form-control" name="TurbineP_inlet" id="TurbineP_inlet" step="0.00001"  placeholder="Enter HP Turbine exit pressure" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="GT Compressor inlet air pressure(bar)" class="form-label">Select GT Compressor inlet air pressure(bar)</label>
+               <input type="number" class="form-control" name="GTP_inlet" id="GTP_inlet" step="0.00001"  placeholder="Enter GT Compressor inlet air pressure" required>
+                
+                
+            </div>
+          </div>
+
+           <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="GT Compressor outlet air pressure(bar)" class="form-label">Select GT Compressor outlet air pressure(bar)</label>
+               <input type="number" class="form-control" name="CompressorP_outlet" id="CompressorP_outlet" step="0.00001"  placeholder="Enter GT Compressor outlet air pressure" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="GT exhaust gas pressure(bar)" class="form-label">Select GT exhaust gas pressure(bar)</label>
+               <input type="number" class="form-control" name="GTP_exhaust" id="GTP_exhaust" step="0.00001"  placeholder="Enter GT exhaust gas pressure" required>
+                
+                
+            </div>
+          </div>
+         
+          <div class="row mb-4">
+            <div class="col-md-6">
+              
+                <label for="Turbine Injecton Control(%)" class="form-label">Select Turbine Injecton Control(%)</label>
+               <input type="number" class="form-control" name="Injection" id="Injection" step="0.00001"  placeholder="Enter Turbine Injecton Control" required>
+                </div>
+                
+
+                     
+            
+
+             <div class="col-md-6">
+                <label for="Fuel flow(kg/s)" class="form-label">Select Fuel flow(kg/s)</label>
+               <input type="number" class="form-control" name="Fuel_flow" id="Fuel flow" step="0.00001"  placeholder="Enter Fuel flow" required>
+                
+                
+            </div>
+          </div>
+
+          
+          
+
+          <!-- Predict Button -->
+          <div class="row mb-5">
+            <div class="col-md-12">
+              <button type="submit" class="btn btn-primary w-100" onclick="send_data()">Predict GT Turbine Decay rate</button>
+            </div>
+          </div>
+        </form>
+        {% if prediction_text %}
+             <h3 style="color:blue; margin-top:20px;">{{ prediction_text }}</h3>
+         {% endif %}
+       <div class="text-center mt-4">
+          <h4 id="prediction" class="text-success"></h4>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function form_handler(event) {
+        event.preventDefault();
+      }
+
+      function send_data() {
+        document.querySelector('form').addEventListener("submit", form_handler);
+        var fd = new FormData(document.querySelector('form'));
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/predict', true);
+        document.getElementById("prediction").innerHTML = "Please wait... Predicting Efficiency...";
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === XMLHttpRequest.DONE) {
+            document.getElementById("prediction").innerHTML = "Prediction: " + xhr.responseText;
+          }
+        };
+        xhr.onload=function(){};
+        xhr.send(fd)
+      }
+    </script>
+  </body>
+</html>
+
+    
+  
